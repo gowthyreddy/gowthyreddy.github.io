@@ -368,6 +368,19 @@
   </div>
   <div class="grid" id="projectGrid">
 
+    <article class="card" data-cat="llm">
+      <span class="cat">LLM &amp; GenAI</span>
+      <h3>Multi-Agent RCA for Kubernetes</h3>
+      <ul>
+        <li>Multi-agent LangGraph pipeline that turns a GitHub issue into a root-cause diagnosis — a triage agent, retrieval over 432 past incidents, a tool-using code investigator, a synthesizer, and a human-review step.</li>
+        <li>Pinned all code investigation to the commit each bug was reported against — the agent reads the Kubernetes source with git grep at that exact commit, so it never sees the eventual fix.</li>
+        <li>Improved fault localization by 12 points (67% → 79%, p&lt;0.001) over a single-agent RAG baseline — 18 points on the hardest bugs — and eliminated hallucinated citations (26% → 0%) with a deterministic grounding checker.</li>
+        <li>Evaluated on 162 real resolved bugs using each merged fix PR as ground truth (LLM-as-judge, bootstrap CIs, paired McNemar tests, 11 leakage/correctness tests); a blind human spot-check confirmed 25/25. Streamlit UI streams agent progress with approve/edit/reject via LangGraph interrupt().</li>
+      </ul>
+      <div class="tags"><span>LangGraph</span><span>Multi-Agent</span><span>RAG</span><span>LLM-as-judge</span><span>Streamlit</span><span>Python</span></div>
+      <a class="repo" href="https://github.com/gowthyreddy/multi-agent-rca-kubernetes" target="_blank" rel="noopener">View on GitHub →</a>
+    </article>
+
     <article class="card" data-cat="ml">
       <span class="cat">ML &amp; MLOps</span>
       <h3>Production ML Monitoring &amp; Automated Retraining — Fraud Detection</h3>
@@ -382,18 +395,6 @@
 
     <article class="card" data-cat="llm">
       <span class="cat">LLM &amp; GenAI</span>
-      <h3>Cost-Adaptive Multi-Agent Document Analysis</h3>
-      <ul>
-        <li>Adaptive document Q&amp;A that routes each question to the cheapest pipeline able to answer it, reserving multi-step reasoning for complex queries.</li>
-        <li>3-tier RAG pipeline with FAISS vector search and a ReAct agent, running fully on local open-source LLMs (Ollama) — zero API cost, full data privacy.</li>
-        <li>ML classifier auto-routes questions by complexity in real time; answers validated with automated eval metrics and served via FastAPI.</li>
-      </ul>
-      <div class="tags"><span>LangGraph</span><span>FAISS</span><span>Ollama</span><span>FastAPI</span><span>LangSmith</span><span>DeepEval</span></div>
-      <a class="repo" href="https://github.com/gowthyreddy/Multi-agent_Doc_Analysis" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-
-    <article class="card" data-cat="llm">
-      <span class="cat">LLM &amp; GenAI</span>
       <h3>Domain Fine-tuning with FlyLoRA on Medical Q&amp;A</h3>
       <ul>
         <li>Implemented FlyLoRA (NeurIPS '25) as a custom HuggingFace PEFT layer, cutting trainable parameters 35% (16.3M vs 25.2M) while matching a standard-LoRA baseline.</li>
@@ -402,18 +403,6 @@
       </ul>
       <div class="tags"><span>PyTorch</span><span>PEFT</span><span>QLoRA</span><span>MLflow</span><span>Slurm / A100</span></div>
       <a class="repo" href="https://github.com/gowthyreddy/flylora" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-
-    <article class="card" data-cat="llm">
-      <span class="cat">LLM &amp; GenAI</span>
-      <h3>Iterative Prompt Optimization via Response Evolution Tracking</h3>
-      <ul>
-        <li>REVOLVE-inspired pipeline where a GPT-4o meta-optimizer rewrites text-to-SQL prompts using the full history of prior attempts — 74% execution accuracy on the Spider benchmark.</li>
-        <li>LLM evaluation framework runs generated SQL against real databases; caught the optimizer overfitting to a weaker string-match metric (+15 pts after fix).</li>
-        <li>Optimization history persisted in PostgreSQL with a Streamlit dashboard for live convergence tracking; full experiments under $3.</li>
-      </ul>
-      <div class="tags"><span>OpenAI</span><span>LangChain</span><span>PostgreSQL</span><span>Streamlit</span></div>
-      <a class="repo" href="https://github.com/gowthyreddy/prompt_optimization" target="_blank" rel="noopener">View on GitHub →</a>
     </article>
 
     <article class="card" data-cat="ml">
@@ -438,18 +427,6 @@
       </ul>
       <div class="tags"><span>SQL</span><span>Gradient Boosting</span><span>RFM Analysis</span><span>Tableau</span></div>
       <a class="repo" href="https://github.com/gowthyreddy/CLV-Prediction" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-
-    <article class="card" data-cat="ml">
-      <span class="cat">ML &amp; MLOps</span>
-      <h3>Checkout Flow Experiment Analysis: Bayesian Inference &amp; Hypothesis Testing</h3>
-      <ul>
-        <li>Dual-framework A/B test analysis (frequentist z-test + Bayesian Beta-Binomial) on 12K e-commerce sessions; frequentist returned p=0.19 while the Bayesian posterior yielded 90% probability the variant wins.</li>
-        <li>Modeled expected loss under the Bayesian posterior as a principled stopping rule — crossed the 0.0005 threshold at ~80% of data, enabling earlier stopping without inflating Type I error.</li>
-        <li>Pre-registered analysis plan with power analysis (80% power, α=0.05) and 3 guardrail metrics; session duration flagged a 6.5% degradation the conversion metric alone would have missed.</li>
-      </ul>
-      <div class="tags"><span>A/B Testing</span><span>Bayesian Inference</span><span>Hypothesis Testing</span><span>Python</span></div>
-      <a class="repo" href="https://github.com/gowthyreddy/Checkout-Flow" target="_blank" rel="noopener">View on GitHub →</a>
     </article>
 
     <article class="card" data-cat="de">
