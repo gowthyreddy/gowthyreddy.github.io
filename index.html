@@ -154,27 +154,36 @@
   .filters button:hover { color: var(--text); border-color: var(--faint); }
   .filters button.active { background: var(--accent-ink); color: #fff; border-color: var(--accent-ink); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    padding: 26px; display: flex; flex-direction: column; gap: 12px;
-    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  /* continuous story */
+  .story { position: relative; max-width: 720px; }
+  .story::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .proj { position: relative; padding: 0 0 64px 36px; }
+  .proj:last-child { padding-bottom: 4px; }
+  .proj::before {
+    content: ""; position: absolute; left: 0; top: 5px; width: 14px; height: 14px;
+    border-radius: 50%; background: #fff; border: 3px solid var(--accent-ink);
   }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 34px -14px rgba(0,0,0,.2); background: #fff; }
-  .card .cat { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
-  .card[data-cat="llm"] .cat { color: #0071e3; }
-  .card[data-cat="ml"]  .cat { color: #1d1d1f; }
-  .card[data-cat="de"]  .cat { color: #8a6d00; }
-  .card h3 { font-size: 1.14rem; font-weight: 600; line-height: 1.32; letter-spacing: -0.02em; }
-  .card ul { padding-left: 17px; color: var(--muted); font-size: .89rem; display: grid; gap: 6px; }
-  .card ul li::marker { color: var(--faint); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
-  .tags span {
-    font-size: .72rem; background: #fff; border: 1px solid var(--line); color: var(--muted);
-    padding: 3px 10px; border-radius: 980px;
-  }
-  .card .repo { font-size: .87rem; font-weight: 500; color: var(--accent); }
-  .card .repo:hover { text-decoration: underline; }
+  .proj[data-cat="llm"]::before { border-color: #0071e3; }
+  .proj .cat { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; }
+  .proj[data-cat="llm"] .cat { color: #0071e3; }
+  .proj[data-cat="ml"]  .cat { color: #1d1d1f; }
+  .proj h3 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.18; margin: 7px 0 10px; }
+  .proj .lede { color: var(--muted); font-size: 1.02rem; line-height: 1.55; }
+  .proj .repo { display: inline-block; margin-top: 12px; font-weight: 600; font-size: .9rem; color: var(--accent); }
+  .proj .repo:hover { text-decoration: underline; }
+  .proj section { margin-top: 22px; }
+  .proj section h4 { font-size: .73rem; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); font-weight: 700; margin-bottom: 8px; }
+  .proj section p { color: var(--text); font-size: .97rem; line-height: 1.62; }
+  .proj section ul { padding-left: 18px; color: var(--text); font-size: .95rem; line-height: 1.5; display: grid; gap: 8px; }
+  .proj section ul li::marker { color: var(--accent); }
+  .proj .mtags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .proj .mtags span { font-size: .73rem; background: var(--card); border: 1px solid var(--line); color: var(--muted); padding: 4px 11px; border-radius: 980px; }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  .panel.active .proj { animation: riseIn .55s ease backwards; }
+  .story .proj:nth-child(2) { animation-delay: .08s; }
+  .story .proj:nth-child(3) { animation-delay: .16s; }
+  .story .proj:nth-child(4) { animation-delay: .24s; }
+  .story .proj:nth-child(5) { animation-delay: .32s; }
 
   /* ---- experience / timeline ---- */
   .xp { position: relative; padding-left: 30px; display: grid; gap: 36px; }
@@ -235,8 +244,9 @@
     header .about { font-size: 1.06rem; }
     .panel { padding: 46px 18px 70px; }
     .panel h2 { font-size: 1.7rem; }
-    .grid { grid-template-columns: 1fr; }
-    .card { padding: 22px; }
+    .story { max-width: none; }
+    .proj { padding-left: 28px; padding-bottom: 52px; }
+    .proj h3 { font-size: 1.24rem; }
     .tab-btn { padding: 14px 9px; font-size: .86rem; }
     .tab-btn.active::after { left: 9px; right: 9px; }
     .xp-item .role, .edu-item .deg { font-size: 1.02rem; }
@@ -262,15 +272,15 @@
   <h1><span class="type-target" id="typeTarget">I'm Gowtham Reddy Sanjamala</span><span class="cursor" id="cursor"></span></h1>
   <p class="role">AI/ML Engineer. <span class="accent">AI Enthusiast.</span></p>
   <p class="about">Not just models in notebooks — real pipelines, real evals, real production systems. I graduated from <b>Indiana University</b> with an M.S. in Data Science, and I'm actively looking for full-time roles.</p>
-  <div class="status-pill"><span class="dot"></span> Available now · Data Scientist / AI Engineer / ML Engineer / Data Engineer / SWE</div>
+  <div class="status-pill"><span class="dot"></span> Available now · AI Engineer / SWE</div>
   <div class="hero-links">
     <a class="btn ghost" href="https://github.com/gowthyreddy" target="_blank" rel="noopener">GitHub</a>
     <a class="btn ghost" href="https://www.linkedin.com/in/gsanjamala" target="_blank" rel="noopener">LinkedIn</a>
   </div>
   <div class="hero-stats">
-    <div class="stat card"><div class="num">36 Months</div><div class="label">Work Experience<br>Across RA, Internship and Full time</div></div>
-    <div class="stat card"><div class="num">3.9 GPA</div><div class="label">Masters in Data Science at Indiana University</div></div>
-    <div class="stat card"><div class="num">2 Research Assistantships</div><div class="label">Research Contributions</div></div>
+    <div class="stat card"><div class="num">24 Months</div><div class="label">Professional experience<br>Research + full-time engineering</div></div>
+    <div class="stat card"><div class="num">3.9 GPA</div><div class="label">M.S. Data Science<br>Indiana University</div></div>
+    <div class="stat card"><div class="num">5 Projects</div><div class="label">Shipped across<br>LLM, GenAI &amp; MLOps</div></div>
   </div>
 </header>
 
@@ -287,17 +297,6 @@
 <section class="panel active wrap" id="work">
   <h2>Experience</h2>
   <div class="xp">
-    <div class="xp-item">
-      <div class="role">Data Scientist (RA) — Irsay Institute</div>
-      <div class="org">Indiana University</div>
-      <div class="when">Jun 2026 – Present</div>
-      <ul>
-        <li>Investigated whether facial apparent age predicts biological aging (4 epigenetic clocks) beyond chronological age, across 3 photo models and 1,110 subjects.</li>
-        <li>Cleaned and preprocessed multi-source data (facial images, epigenetic clock values, demographic/clinical variables) — merging participant records across files, handling missing values, and residualizing photo and clock measures against chronological age to remove confounded age signal before analysis.</li>
-        <li>Ran 72+ confound-controlled regressions (technical + demographic controls) and found an apparent photo–GrimAge correlation (r = 0.199) was largely a technical confound — ΔR² collapsed to non-significant once blood-composition artifacts were controlled for.</li>
-        <li>Identified 3 of 12 model × clock combinations as statistically robust signals surviving strictest controls (e.g., MiVOLO → DunedinPACE, ΔR² = 0.237%, p&lt;0.01).</li>
-      </ul>
-    </div>
     <div class="xp-item">
       <div class="role">AI/ML Engineer (RA) — Luddy School of Informatics</div>
       <div class="org">Indiana University</div>
@@ -319,16 +318,6 @@
         <li>Diagnosed and fixed authentication and secure-connectivity defects across the driver stack, including SSL/TLS certificate validation, trust store handling, and LDAP-based authentication flows.</li>
         <li>Profiled and resolved performance bottlenecks in query execution and data-retrieval paths, improving driver throughput and responsiveness under production workloads.</li>
         <li>Integrated ARM architecture support and validated drivers across Bash, Docker, and Linux; delivered releases through AWS and Jenkins CI/CD — Q1 Best Performer Award.</li>
-      </ul>
-    </div>
-    <div class="xp-item">
-      <div class="role">Data Engineer Intern</div>
-      <div class="org">Amadeus</div>
-      <div class="when">Mar 2023 – Jul 2023</div>
-      <ul>
-        <li>Designed an automated deployment data pipeline using Jenkins, GitHub, and Kubernetes to prepare and validate big data, replacing a slow manual process.</li>
-        <li>Engineered a reusable big-data validation framework in Python and Robot Framework, adopted across 5+ teams.</li>
-        <li>Worked with Azure Databricks for data warehousing and cloud-based data processing.</li>
       </ul>
     </div>
   </div>
@@ -364,96 +353,8 @@
     <button class="active" data-f="all">All</button>
     <button data-f="llm">LLM &amp; GenAI</button>
     <button data-f="ml">ML &amp; MLOps</button>
-    <button data-f="de">Data Engineering</button>
   </div>
-  <div class="grid" id="projectGrid">
-
-    <article class="card" data-cat="llm">
-      <span class="cat">LLM &amp; GenAI</span>
-      <h3>Multi-Agent RCA for Kubernetes</h3>
-      <ul>
-        <li>Multi-agent LangGraph pipeline that turns a GitHub issue into a root-cause diagnosis — a triage agent, retrieval over 432 past incidents, a tool-using code investigator, a synthesizer, and a human-review step.</li>
-        <li>Pinned all code investigation to the commit each bug was reported against — the agent reads the Kubernetes source with git grep at that exact commit, so it never sees the eventual fix.</li>
-        <li>Improved fault localization by 12 points (67% → 79%, p&lt;0.001) over a single-agent RAG baseline — 18 points on the hardest bugs — and eliminated hallucinated citations (26% → 0%) with a deterministic grounding checker.</li>
-        <li>Evaluated on 162 real resolved bugs using each merged fix PR as ground truth (LLM-as-judge, bootstrap CIs, paired McNemar tests, 11 leakage/correctness tests); a blind human spot-check confirmed 25/25. Streamlit UI streams agent progress with approve/edit/reject via LangGraph interrupt().</li>
-      </ul>
-      <div class="tags"><span>LangGraph</span><span>Multi-Agent</span><span>RAG</span><span>LLM-as-judge</span><span>Streamlit</span><span>Python</span></div>
-      <a class="repo" href="https://github.com/gowthyreddy/multi-agent-rca-kubernetes" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-
-    <article class="card" data-cat="ml">
-      <span class="cat">ML &amp; MLOps</span>
-      <h3>Production ML Monitoring &amp; Automated Retraining — Fraud Detection</h3>
-      <ul>
-        <li>Deployed a fraud model (XGBoost → ONNX, 3ms p95) as a serverless FastAPI API on AWS Lambda with Docker, MLflow registry, and CI/CD.</li>
-        <li>Replayed 600K transactions through 3-layer drift monitoring (Evidently, NannyML); drift alerts showed only 44% precision while the model silently lost 3 AUC points.</li>
-        <li>Automated retrain → test gate → deploy via GitHub Actions; monthly retraining recovered +2.6 AUC points.</li>
-      </ul>
-      <div class="tags"><span>XGBoost</span><span>ONNX</span><span>FastAPI</span><span>AWS Lambda</span><span>MLflow</span><span>Evidently</span><span>NannyML</span><span>GitHub Actions</span></div>
-      <a class="repo" href="https://github.com/gowthyreddy/Fraud_detection_mlops" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-
-    <article class="card" data-cat="llm">
-      <span class="cat">LLM &amp; GenAI</span>
-      <h3>Domain Fine-tuning with FlyLoRA on Medical Q&amp;A</h3>
-      <ul>
-        <li>Implemented FlyLoRA (NeurIPS '25) as a custom HuggingFace PEFT layer, cutting trainable parameters 35% (16.3M vs 25.2M) while matching a standard-LoRA baseline.</li>
-        <li>Fine-tuned Phi-3.5-mini (3.8B) on 12K medical Q&amp;A pairs with 4-bit QLoRA on a single A100 via Slurm (~35 min/run).</li>
-        <li>Rank × sparsity ablations tracked in MLflow; adapter correctness validated with unit tests before full training.</li>
-      </ul>
-      <div class="tags"><span>PyTorch</span><span>PEFT</span><span>QLoRA</span><span>MLflow</span><span>Slurm / A100</span></div>
-      <a class="repo" href="https://github.com/gowthyreddy/flylora" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-
-    <article class="card" data-cat="ml">
-      <span class="cat">ML &amp; MLOps</span>
-      <h3>Dish-to-Grocery Recommendation System</h3>
-      <ul>
-        <li>NLP pipeline cleaned and normalized 62,000+ recipes and structured a 49,688-product grocery catalog as the recommendation corpus.</li>
-        <li>Embedded 15,955 dish tagsets and all products with Sentence Transformers, generating 159,550 cosine-similarity mappings at scale.</li>
-        <li>Hybrid Llama 3.3 70B + embedding recommender with frequency-recency ranking serves personalized top-20 grocery lists for 1,000 users.</li>
-      </ul>
-      <div class="tags"><span>Sentence Transformers</span><span>Llama 3.3</span><span>Scikit-learn</span><span>NLP</span></div>
-      <a class="repo" href="https://github.com/gowthyreddy/Dish_to_Groceries" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-
-    <article class="card" data-cat="ml">
-      <span class="cat">ML &amp; MLOps</span>
-      <h3>Customer Cohort Segmentation with CLV Prediction</h3>
-      <ul>
-        <li>SQL with window functions and self-joins across 37K invoices to compute RFM scores and cohort retention matrices; identified 677 dormant high-value customers invisible in standard revenue reports.</li>
-        <li>Gradient boosting CLV model on recency, frequency, and inter-purchase interval features; top 200 at-risk customers by predicted CLV accounted for 62% of total at-risk revenue.</li>
-        <li>Tableau Public dashboard with a cohort retention heatmap, CLV tier breakdown by acquisition channel, and an at-risk priority scatter plot for non-technical stakeholders.</li>
-      </ul>
-      <div class="tags"><span>SQL</span><span>Gradient Boosting</span><span>RFM Analysis</span><span>Tableau</span></div>
-      <a class="repo" href="https://github.com/gowthyreddy/CLV-Prediction" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-
-    <article class="card" data-cat="de">
-      <span class="cat">Data Engineering</span>
-      <h3>Payment Analytics Pipeline</h3>
-      <ul>
-        <li>Real-time billing analytics pipeline with Kafka and ClickHouse continuously tracking MRR as subscriptions are created, upgraded, or canceled.</li>
-        <li>Stateful stream processing incrementally updates revenue metrics per event, eliminating expensive batch recomputation.</li>
-        <li>Simulated a full SaaS subscription lifecycle with synthetic multi-plan, multi-currency events to validate end-to-end data flow.</li>
-      </ul>
-      <div class="tags"><span>Kafka</span><span>ClickHouse</span><span>Flink</span><span>Spark</span><span>SQL</span></div>
-      <a class="repo" href="https://github.com/gowthyreddy/Payment_Analytics" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-
-    <article class="card" data-cat="de">
-      <span class="cat">Data Engineering</span>
-      <h3>Clickstream Data Pipeline</h3>
-      <ul>
-        <li>Batch pipeline ingesting 4M+ e-commerce events from MongoDB into BigQuery, transformed into an analytics-ready star schema via dbt with automated quality tests.</li>
-        <li>Three-layer medallion architecture on BigQuery with 5 production-grade fact and dimension tables optimized for BI consumption.</li>
-        <li>Power BI dashboard visualizing conversion funnels, session behavior, and item-performance trends across 250K+ sessions.</li>
-      </ul>
-      <div class="tags"><span>MongoDB</span><span>BigQuery</span><span>dbt</span><span>Power BI</span><span>ELT</span></div>
-      <a class="repo" href="https://github.com/gowthyreddy/Clickstream_pipeline" target="_blank" rel="noopener">View on GitHub →</a>
-    </article>
-
-  </div>
+  <div class="story" id="story"></div>
 </section>
 
 <!-- ===== SKILLS ===== -->
@@ -532,10 +433,147 @@
     if (!btn) return;
     document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('active', b === btn));
     const f = btn.dataset.f;
-    document.querySelectorAll('#projectGrid .card').forEach(c => {
+    document.querySelectorAll('#story .proj').forEach(c => {
       c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
     });
   });
+
+  // ---- case studies (rendered inline as a continuous story) ----
+  const cases = {
+    rca: {
+      cat: "LLM & GenAI",
+      title: "Multi-Agent RCA for Kubernetes",
+      meta: "An AI system that diagnoses why real Kubernetes bugs happen, reading the source exactly as it was when each bug was reported.",
+      sections: [
+        { h: "The problem", p: "When a Kubernetes bug is filed, finding the root cause means reading a huge, fast-moving codebase as it stood at the moment the bug appeared. A single-LLM RAG baseline tends to hallucinate citations and falls apart on the hardest bugs — and it's easy to accidentally let the model peek at the eventual fix, which inflates results." },
+        { h: "Approach", ul: [
+          "A multi-agent LangGraph pipeline turns a GitHub issue into a root-cause diagnosis: a triage agent, retrieval over 432 past incidents, a tool-using code investigator, a synthesizer, and a human-review step.",
+          "All code investigation is pinned to the commit each bug was reported against — the agent searches and reads the Kubernetes source with git grep at that exact commit, so it never sees the eventual fix.",
+          "A deterministic grounding checker rejects any claim not backed by retrieved evidence and sends it back for revision, so citations can't be invented."
+        ]},
+        { h: "Behind the scenes — what broke & the fix", ul: [
+          "Early versions hallucinated citations — the agent confidently cited files and line ranges that didn't actually support its conclusion (~26% of claims). Fixed with a deterministic grounding checker: any claim not backed by retrieved evidence is rejected and looped back for revision, driving hallucinated citations to 0%.",
+          "The sneakiest risk was data leakage — if the agent wandered into the merged fix, it could 'solve' the bug by reading the answer. Fixed by pinning every code read to git grep at the exact commit the bug was reported against, so the fix doesn't exist in the tree it sees — backed by 11 automated leakage/correctness tests."
+        ]},
+        { h: "Results", ul: [
+          "Improved fault localization by 12 points (67% → 79%, p < 0.001) over a single-agent RAG baseline — and by 18 points on the hardest bugs.",
+          "Eliminated hallucinated citations entirely (26% → 0%) via the grounding checker.",
+          "Blind human spot-check confirmed 25/25 sampled root causes correct."
+        ]},
+        { h: "Evaluation", p: "Evaluated on 162 real, resolved bugs, using each bug's merged fix PR as ground truth. The harness combines an LLM-as-judge, bootstrap confidence intervals, paired McNemar tests, and 11 automated leakage and correctness tests to guard against data leakage and lucky guesses." },
+        { h: "Product", p: "A Streamlit UI shows a quick answer in about 2 seconds, streams the agents' progress live, and lets an engineer approve, edit, or reject the diagnosis using LangGraph's interrupt() for human-in-the-loop control." }
+      ],
+      tags: ["LangGraph", "Multi-Agent", "RAG", "git grep @ commit", "LLM-as-judge", "McNemar / bootstrap", "Streamlit", "Python"],
+      repo: "https://github.com/gowthyreddy/multi-agent-rca-kubernetes"
+    },
+    fraud: {
+      cat: "ML & MLOps",
+      title: "Production ML Monitoring & Automated Retraining — Fraud Detection",
+      meta: "A fraud model that ships serverless and keeps itself honest — detecting silent decay and retraining on a tested, gated pipeline.",
+      sections: [
+        { h: "The problem", p: "Fraud models decay as behaviour shifts, but drift alarms are notoriously noisy — and a model can quietly lose accuracy while every dashboard looks green. The goal was a pipeline that detects real degradation and repairs it automatically, without flooding the team with false alarms." },
+        { h: "Approach", ul: [
+          "Deployed the fraud model (XGBoost exported to ONNX, 3ms p95) as a serverless FastAPI API on AWS Lambda with Docker, an MLflow model registry, and CI/CD.",
+          "Replayed 600K transactions through 3-layer drift monitoring (Evidently + NannyML) to compare drift signals against actual performance.",
+          "Automated the full loop: retrain → test gate → deploy via GitHub Actions, so a new model only ships if it passes its checks."
+        ]},
+        { h: "Behind the scenes — what broke & the fix", ul: [
+          "The original plan trusted drift detection as the model-health signal. It lied — drift alerts were only 44% precise while the model quietly lost ~3 AUC points, firing on harmless input shifts and missing real decay.",
+          "Fixed it by not retraining on drift at all: switched to performance/label-based triggers. Scheduled monthly retraining recovered +2.6 AUC; a label-based trigger recovered about half of that with 4× fewer retrains — far cheaper for nearly the same outcome."
+        ]},
+        { h: "Takeaway", p: "Drift detection alone is a weak proxy for model health; tying retraining to measured performance (with a test gate before deploy) is cheaper and safer than retraining on every drift ping." }
+      ],
+      tags: ["XGBoost", "ONNX", "FastAPI", "AWS Lambda / ECR", "Docker", "MLflow", "Evidently", "NannyML", "GitHub Actions"],
+      repo: "https://github.com/gowthyreddy/Fraud_detection_mlops"
+    },
+    flylora: {
+      cat: "LLM & GenAI",
+      title: "Domain Fine-tuning with FlyLoRA on Medical Q&A",
+      meta: "Adapting a small open model to medical Q&A on a single GPU, with a custom parameter-efficient fine-tuning layer.",
+      sections: [
+        { h: "The problem", p: "Domain-adapting an LLM to medical Q&A usually means either expensive full fine-tuning or standard LoRA. The question: can a newer, sparser adapter match LoRA's quality with meaningfully fewer trainable parameters — and can it be made to run on one GPU?" },
+        { h: "Approach", ul: [
+          "Implemented FlyLoRA (NeurIPS '25) as a custom HuggingFace PEFT layer, so it slots into the standard training stack.",
+          "Fine-tuned Phi-3.5-mini (3.8B) on 12K medical Q&A pairs using 4-bit QLoRA, running on a single A100 via Slurm on an HPC cluster (~35 min/run).",
+          "Validated adapter correctness with unit tests before committing to full training runs."
+        ]},
+        { h: "Behind the scenes — what broke & the fix", ul: [
+          "Implementing a brand-new method (FlyLoRA) as a custom PEFT layer is easy to get subtly wrong — a bad sparsity mask trains quietly and just underperforms, burning A100 hours for nothing. De-risked by unit-testing adapter correctness before any full run.",
+          "Rank and sparsity pull against each other — too aggressive and quality drops, too soft and the parameter savings vanish. Found the sweet spot (35% fewer trainable params, LoRA-matching quality) through rank × sparsity ablations tracked in MLflow instead of guessing."
+        ]},
+        { h: "Results", ul: [
+          "Cut trainable parameters by 35% (16.3M vs 25.2M) while matching a standard-LoRA baseline.",
+          "Ran rank × sparsity ablations tracked end-to-end in MLflow to find the quality/size sweet spot."
+        ]},
+        { h: "Why it matters", p: "Shows parameter-efficient fine-tuning can be pushed further than default LoRA without a quality hit — useful when GPU budget and adapter storage are real constraints." }
+      ],
+      tags: ["PyTorch", "HuggingFace PEFT", "QLoRA (4-bit)", "Phi-3.5-mini", "MLflow", "Slurm / A100"],
+      repo: "https://github.com/gowthyreddy/flylora"
+    },
+    dish: {
+      cat: "ML & MLOps",
+      title: "Dish-to-Grocery Recommendation System",
+      meta: "Turn any dish into the grocery list you'd actually buy — semantic mapping over tens of thousands of products, personalized per user.",
+      sections: [
+        { h: "The problem", p: "Going from a dish someone wants to cook to the specific grocery products they'd buy is a messy mapping problem: recipe text is noisy, catalogs are large, and recommendations need to feel personal rather than generic." },
+        { h: "Approach", ul: [
+          "Built an end-to-end NLP pipeline that cleaned and normalized 62,000+ recipes (regex to strip units, stopwords, and size descriptors) and structured a 49,688-product grocery catalog across departments and aisles as the recommendation corpus.",
+          "Embedded 15,955 unique dish tagsets (dish name + cuisine + dietary profile) and all 49,688 products with Sentence Transformers, then applied cosine similarity to generate 159,550 tagset-to-product mappings at scale.",
+          "Built a hybrid recommender: Llama 3.3 70B relevance scoring for top tagsets plus embedding scores for the rest, ranked per user with a frequency-recency formula."
+        ]},
+        { h: "Behind the scenes — what broke & the fix", ul: [
+          "Naive embeddings matched on junk — raw recipe text is full of units, quantities, stopwords and size descriptors, so similarity scored on noise instead of the actual ingredient. Fixed with a regex normalization pass that strips units/stopwords/sizes before embedding.",
+          "Pure cosine similarity still returned generic products for ambiguous dishes. Fixed with a hybrid: Llama 3.3 70B relevance scoring for the top tagsets where judgment matters, embedding scores for the long tail, then a frequency-recency rank per user."
+        ]},
+        { h: "Result", p: "Delivers personalized top-20 grocery lists for 1,000 users, combining semantic matching with LLM judgment where it adds the most value." }
+      ],
+      tags: ["Sentence Transformers", "Llama 3.3 70B", "Scikit-learn", "Pandas", "NLP"],
+      repo: "https://github.com/gowthyreddy/Dish_to_Groceries"
+    },
+    clv: {
+      cat: "ML & MLOps",
+      title: "Customer Cohort Segmentation with CLV Prediction",
+      meta: "Finding the high-value and at-risk customers that standard revenue reports hide.",
+      sections: [
+        { h: "The problem", p: "Standard revenue dashboards show totals, not risk. Customers who were valuable but are quietly going dormant don't show up until the revenue is already gone — so the business can't act in time." },
+        { h: "Approach", ul: [
+          "Wrote SQL with window functions and self-joins across 37K invoices to compute RFM scores and cohort retention matrices.",
+          "Trained a gradient-boosting CLV model on recency, frequency, and inter-purchase-interval features to predict customer lifetime value.",
+          "Built a Tableau Public dashboard for non-technical stakeholders: a cohort retention heatmap, CLV tier breakdown by acquisition channel, and an at-risk priority scatter plot."
+        ]},
+        { h: "Behind the scenes — what broke & the fix", ul: [
+          "Standard revenue reports hid the problem — top-line and simple 'top customers' views made the book look healthy while valuable customers were quietly going dormant, so the naive cut missed them entirely.",
+          "Fixed by changing the lens: RFM + cohort-retention analysis in SQL to isolate dormancy, then a CLV model to rank by predicted value — which surfaced 677 dormant high-value customers and concentrated 62% of at-risk revenue into a 200-customer action list."
+        ]},
+        { h: "Results", ul: [
+          "Surfaced 677 dormant high-value customers invisible in standard revenue reports.",
+          "The top 200 at-risk customers by predicted CLV accounted for 62% of total at-risk revenue — a focused list the team can actually act on."
+        ]}
+      ],
+      tags: ["SQL (window functions)", "Gradient Boosting", "RFM Analysis", "Cohort Retention", "Tableau"],
+      repo: "https://github.com/gowthyreddy/CLV-Prediction"
+    }
+  };
+
+  const order = ['rca', 'fraud', 'flylora', 'dish', 'clv'];
+  document.getElementById('story').innerHTML = order.map(id => {
+    const c = cases[id];
+    const cat = c.cat.indexOf('LLM') >= 0 ? 'llm' : 'ml';
+    const secs = c.sections.map(s =>
+      '<section><h4>' + s.h + '</h4>' +
+      (s.p ? '<p>' + s.p + '</p>' : '') +
+      (s.ul ? '<ul>' + s.ul.map(li => '<li>' + li + '</li>').join('') + '</ul>' : '') +
+      '</section>'
+    ).join('');
+    return '<article class="proj" data-cat="' + cat + '">' +
+      '<span class="cat">' + c.cat + '</span>' +
+      '<h3>' + c.title + '</h3>' +
+      '<p class="lede">' + c.meta + '</p>' +
+      '<a class="repo" href="' + c.repo + '" target="_blank" rel="noopener">View on GitHub ↗</a>' +
+      secs +
+      '<section><h4>Stack</h4><div class="mtags">' + c.tags.map(t => '<span>' + t + '</span>').join('') + '</div></section>' +
+      '</article>';
+  }).join('');
 </script>
 
 </body>
