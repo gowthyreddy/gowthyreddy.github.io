@@ -302,11 +302,10 @@
       <div class="org">Indiana University</div>
       <div class="when">Jun 2025 – May 2026</div>
       <ul>
-        <li>Architected the AI system behind Gigi, an affordable 3D-printed social robot for classroom use, enabling continuous conversational interaction driven by speech, hand gestures, and facial expression — running fully on-device on ARM hardware (Orange Pi) with no cloud dependency.</li>
-        <li>Built a RAG pipeline that grounds the robot's responses in lesson content, keeping the conversation on-topic while adapting feedback to each student's answer for encouraging, contextually appropriate responses.</li>
-        <li>Ran LLM inference locally via self-hosted Ollama on ARM hardware, meeting real-time latency targets on a sub-$200 single-board computer under strict memory constraints.</li>
-        <li>Deployed HuggingFace vision and speech models optimized to ONNX for real-time on-device inference on Linux, powering face detection, facial-expression analysis, and gesture recognition as live inputs to conversational behavior.</li>
-        <li>Built adaptive face and speaker recognition with real-time database expansion supporting 100+ user profiles, enabling personalized interaction across returning students.</li>
+        <li>Architected and field-tested in live school classrooms a fully local multimodal conversational agent on a classroom robot (Orange Pi), orchestrating STT, local LLM inference, and Nix-TTS with gaze, emotion, and gesture cues for human-like turn-taking and student Q&amp;A at a 0.63× average Real-Time Factor (RTF) with zero cloud dependency.</li>
+        <li>Built a RAG pipeline that grounds the robot's responses in lesson content, keeping live student conversations on-topic while adapting feedback to each student's answer for encouraging, contextually appropriate responses.</li>
+        <li>Built an LLM evaluation and guardrail harness across 200+ classroom test prompts, cutting offline off-topic and unsafe responses from ~18% to under 5% via RAG similarity thresholds and output filtering, and achieving zero hard safety failures in live school deployments (accepting a ~5–10% false-refusal rate under noisy student STT).</li>
+        <li>Designed a real-time benchmarking and profiling harness across the concurrent multimodal vision stack (face detection at 11.2 FPS, emotion recognition at 8.6 FPS, face recognition at 3.6 FPS, and gesture detection at 2.2 FPS; 1.8 FPS all-four concurrent at a 90% safety margin) to balance perception throughput against LLM memory and compute budgets.</li>
       </ul>
     </div>
     <div class="xp-item">
