@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gowtham Reddy Sanjamala</title>
-<meta name="description" content="Gowtham Reddy Sanjamala — M.S. Data Science graduate building data pipelines, predictive & recommendation models, LLM agents, and MLOps.">
+<meta name="description" content="Gowtham Reddy Sanjamala. M.S. Data Science graduate building LLM agents, on-device AI, fine-tuned models, and production MLOps.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gowthyreddy.github.io">
 <meta property="og:title" content="Gowtham Reddy Sanjamala">
-<meta property="og:description" content="Gowtham Reddy Sanjamala — M.S. Data Science graduate building data pipelines, predictive & recommendation models, LLM agents, and MLOps.">
+<meta property="og:description" content="Gowtham Reddy Sanjamala. M.S. Data Science graduate building LLM agents, on-device AI, fine-tuned models, and production MLOps.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Gowtham Reddy Sanjamala">
-<meta name="twitter:description" content="Gowtham Reddy Sanjamala — M.S. Data Science graduate building data pipelines, predictive & recommendation models, LLM agents, and MLOps.">
+<meta name="twitter:description" content="Gowtham Reddy Sanjamala. M.S. Data Science graduate building LLM agents, on-device AI, fine-tuned models, and production MLOps.">
 <style>
   :root {
     --bg: #ffffff;
@@ -271,7 +271,7 @@
 <header class="wrap">
   <h1><span class="type-target" id="typeTarget">I'm Gowtham Reddy Sanjamala</span><span class="cursor" id="cursor"></span></h1>
   <p class="role">AI/ML Engineer. <span class="accent">AI Enthusiast.</span></p>
-  <p class="about">Not just models in notebooks — real pipelines, real evals, real production systems. I graduated from <b>Indiana University</b> with an M.S. in Data Science, and I'm actively looking for full-time roles.</p>
+  <p class="about">I build AI systems that hold up in the real world: multi-agent LLM pipelines, on-device multimodal agents, and production ML backed by real evals, guardrails, and monitoring. I have an M.S. in Data Science from <b>Indiana University</b> and I'm looking for full-time AI and software engineering roles.</p>
   <div class="status-pill"><span class="dot"></span> Available now · AI Engineer / SWE</div>
   <div class="hero-links">
     <a class="btn ghost" href="https://github.com/gowthyreddy" target="_blank" rel="noopener">GitHub</a>
@@ -298,7 +298,7 @@
   <h2>Experience</h2>
   <div class="xp">
     <div class="xp-item">
-      <div class="role">AI Engineer — Luddy School of Informatics</div>
+      <div class="role">AI Engineer, Luddy School of Informatics</div>
       <div class="org">Indiana University</div>
       <div class="when">Jun 2025 – May 2026</div>
       <ul>
@@ -313,10 +313,10 @@
       <div class="org">Insightsoftware</div>
       <div class="when">Aug 2023 – Aug 2024</div>
       <ul>
-        <li>Built and optimized ODBC and JDBC Hadoop drivers in C++ — the data-connectivity layer between BI tools and big-data clusters — shipping new features and resolving production defects for enterprise customers.</li>
+        <li>Built and optimized ODBC and JDBC Hadoop drivers in C++, the data-connectivity layer between BI tools and big-data clusters, shipping new features and resolving production defects for enterprise customers.</li>
         <li>Profiled and resolved performance bottlenecks in query execution and data-retrieval paths, improving driver throughput and responsiveness under production workloads, and fixed authentication and secure-connectivity defects across the driver stack, including SSL/TLS certificate validation.</li>
         <li>Wrote and maintained SQL-based test suites to validate the drivers at scale, across edge cases, and under performance/load conditions.</li>
-        <li>Tested and validated drivers across Windows, macOS, and Linux; delivered releases through AWS and Jenkins CI/CD — Q1 Best Performer Award.</li>
+        <li>Tested and validated drivers across Windows, macOS, and Linux; delivered releases through AWS and Jenkins CI/CD, and earned the Q1 Best Performer Award.</li>
       </ul>
     </div>
   </div>
@@ -444,18 +444,18 @@
       title: "Multi-Agent RCA for Kubernetes",
       meta: "An AI system that diagnoses why real Kubernetes bugs happen, reading the source exactly as it was when each bug was reported.",
       sections: [
-        { h: "The problem", p: "When a Kubernetes bug is filed, finding the root cause means reading a huge, fast-moving codebase as it stood at the moment the bug appeared. A single-LLM RAG baseline tends to hallucinate citations and falls apart on the hardest bugs — and it's easy to accidentally let the model peek at the eventual fix, which inflates results." },
+        { h: "The problem", p: "When a Kubernetes bug is filed, finding the root cause means reading a huge, fast-moving codebase as it stood at the moment the bug appeared. A single-LLM RAG baseline tends to hallucinate citations and falls apart on the hardest bugs. It's also easy to accidentally let the model peek at the eventual fix, which inflates results." },
         { h: "Approach", ul: [
           "A multi-agent LangGraph pipeline turns a GitHub issue into a root-cause diagnosis: a triage agent, retrieval over 432 past incidents, a tool-using code investigator, a synthesizer, and a human-review step.",
-          "All code investigation is pinned to the commit each bug was reported against — the agent searches and reads the Kubernetes source with git grep at that exact commit, so it never sees the eventual fix.",
+          "All code investigation is pinned to the commit each bug was reported against. The agent searches and reads the Kubernetes source with git grep at that exact commit, so it never sees the eventual fix.",
           "A deterministic grounding checker rejects any claim not backed by retrieved evidence and sends it back for revision, so citations can't be invented."
         ]},
-        { h: "Behind the scenes — what broke & the fix", ul: [
-          "Early versions hallucinated citations — the agent confidently cited files and line ranges that didn't actually support its conclusion (~26% of claims). Fixed with a deterministic grounding checker: any claim not backed by retrieved evidence is rejected and looped back for revision, driving hallucinated citations to 0%.",
-          "The sneakiest risk was data leakage — if the agent wandered into the merged fix, it could 'solve' the bug by reading the answer. Fixed by pinning every code read to git grep at the exact commit the bug was reported against, so the fix doesn't exist in the tree it sees — backed by 11 automated leakage/correctness tests."
+        { h: "Behind the scenes: what broke & the fix", ul: [
+          "Early versions hallucinated citations. The agent confidently cited files and line ranges that didn't actually support its conclusion (~26% of claims). Fixed with a deterministic grounding checker: any claim not backed by retrieved evidence is rejected and looped back for revision, driving hallucinated citations to 0%.",
+          "The sneakiest risk was data leakage. If the agent wandered into the merged fix, it could 'solve' the bug by reading the answer. Fixed by pinning every code read to git grep at the exact commit the bug was reported against, so the fix doesn't exist in the tree it sees, backed by 11 automated leakage/correctness tests."
         ]},
         { h: "Results", ul: [
-          "Improved fault localization by 12 points (67% → 79%, p < 0.001) over a single-agent RAG baseline — and by 18 points on the hardest bugs.",
+          "Improved fault localization by 12 points (67% → 79%, p < 0.001) over a single-agent RAG baseline, and by 18 points on the hardest bugs.",
           "Eliminated hallucinated citations entirely (26% → 0%) via the grounding checker.",
           "Blind human spot-check confirmed 25/25 sampled root causes correct."
         ]},
@@ -467,18 +467,18 @@
     },
     fraud: {
       cat: "ML & MLOps",
-      title: "Production ML Monitoring & Automated Retraining — Fraud Detection",
-      meta: "A fraud model that ships serverless and keeps itself honest — detecting silent decay and retraining on a tested, gated pipeline.",
+      title: "Production ML Monitoring & Automated Retraining for Fraud Detection",
+      meta: "A fraud model that ships serverless and keeps itself honest, detecting silent decay and retraining on a tested, gated pipeline.",
       sections: [
-        { h: "The problem", p: "Fraud models decay as behaviour shifts, but drift alarms are notoriously noisy — and a model can quietly lose accuracy while every dashboard looks green. The goal was a pipeline that detects real degradation and repairs it automatically, without flooding the team with false alarms." },
+        { h: "The problem", p: "Fraud models decay as behaviour shifts, but drift alarms are notoriously noisy, and a model can quietly lose accuracy while every dashboard looks green. The goal was a pipeline that detects real degradation and repairs it automatically, without flooding the team with false alarms." },
         { h: "Approach", ul: [
           "Deployed the fraud model (XGBoost exported to ONNX, 3ms p95) as a serverless FastAPI API on AWS Lambda with Docker, an MLflow model registry, and CI/CD.",
           "Replayed 600K transactions through 3-layer drift monitoring (Evidently + NannyML) to compare drift signals against actual performance.",
           "Automated the full loop: retrain → test gate → deploy via GitHub Actions, so a new model only ships if it passes its checks."
         ]},
-        { h: "Behind the scenes — what broke & the fix", ul: [
-          "The original plan trusted drift detection as the model-health signal. It lied — drift alerts were only 44% precise while the model quietly lost ~3 AUC points, firing on harmless input shifts and missing real decay.",
-          "Fixed it by not retraining on drift at all: switched to performance/label-based triggers. Scheduled monthly retraining recovered +2.6 AUC; a label-based trigger recovered about half of that with 4× fewer retrains — far cheaper for nearly the same outcome."
+        { h: "Behind the scenes: what broke & the fix", ul: [
+          "The original plan trusted drift detection as the model-health signal. It lied: drift alerts were only 44% precise while the model quietly lost ~3 AUC points, firing on harmless input shifts and missing real decay.",
+          "Fixed it by not retraining on drift at all: switched to performance/label-based triggers. Scheduled monthly retraining recovered +2.6 AUC; a label-based trigger recovered about half of that with 4× fewer retrains, far cheaper for nearly the same outcome."
         ]},
         { h: "Takeaway", p: "Drift detection alone is a weak proxy for model health; tying retraining to measured performance (with a test gate before deploy) is cheaper and safer than retraining on every drift ping." }
       ],
@@ -490,21 +490,21 @@
       title: "Domain Fine-tuning with FlyLoRA on Medical Q&A",
       meta: "Adapting a small open model to medical Q&A on a single GPU, with a custom parameter-efficient fine-tuning layer.",
       sections: [
-        { h: "The problem", p: "Domain-adapting an LLM to medical Q&A usually means either expensive full fine-tuning or standard LoRA. The question: can a newer, sparser adapter match LoRA's quality with meaningfully fewer trainable parameters — and can it be made to run on one GPU?" },
+        { h: "The problem", p: "Domain-adapting an LLM to medical Q&A usually means either expensive full fine-tuning or standard LoRA. The question: can a newer, sparser adapter match LoRA's quality with meaningfully fewer trainable parameters, and can it be made to run on one GPU?" },
         { h: "Approach", ul: [
           "Implemented FlyLoRA (NeurIPS '25) as a custom HuggingFace PEFT layer, so it slots into the standard training stack.",
           "Fine-tuned Phi-3.5-mini (3.8B) on 12K medical Q&A pairs using 4-bit QLoRA, running on a single A100 via Slurm on an HPC cluster (~35 min/run).",
           "Validated adapter correctness with unit tests before committing to full training runs."
         ]},
-        { h: "Behind the scenes — what broke & the fix", ul: [
-          "Implementing a brand-new method (FlyLoRA) as a custom PEFT layer is easy to get subtly wrong — a bad sparsity mask trains quietly and just underperforms, burning A100 hours for nothing. De-risked by unit-testing adapter correctness before any full run.",
-          "Rank and sparsity pull against each other — too aggressive and quality drops, too soft and the parameter savings vanish. Found the sweet spot (35% fewer trainable params, LoRA-matching quality) through rank × sparsity ablations tracked in MLflow instead of guessing."
+        { h: "Behind the scenes: what broke & the fix", ul: [
+          "Implementing a brand-new method (FlyLoRA) as a custom PEFT layer is easy to get subtly wrong. A bad sparsity mask trains quietly and just underperforms, burning A100 hours for nothing. De-risked by unit-testing adapter correctness before any full run.",
+          "Rank and sparsity pull against each other: too aggressive and quality drops, too soft and the parameter savings vanish. Found the sweet spot (35% fewer trainable params, LoRA-matching quality) through rank × sparsity ablations tracked in MLflow instead of guessing."
         ]},
         { h: "Results", ul: [
           "Cut trainable parameters by 35% (16.3M vs 25.2M) while matching a standard-LoRA baseline.",
           "Ran rank × sparsity ablations tracked end-to-end in MLflow to find the quality/size sweet spot."
         ]},
-        { h: "Why it matters", p: "Shows parameter-efficient fine-tuning can be pushed further than default LoRA without a quality hit — useful when GPU budget and adapter storage are real constraints." }
+        { h: "Why it matters", p: "Shows parameter-efficient fine-tuning can be pushed further than default LoRA without a quality hit, which is useful when GPU budget and adapter storage are real constraints." }
       ],
       tags: ["PyTorch", "HuggingFace PEFT", "QLoRA (4-bit)", "Phi-3.5-mini", "MLflow", "Slurm / A100"],
       repo: "https://github.com/gowthyreddy/flylora"
@@ -512,7 +512,7 @@
     dish: {
       cat: "ML & MLOps",
       title: "Dish-to-Grocery Recommendation System",
-      meta: "Turn any dish into the grocery list you'd actually buy — semantic mapping over tens of thousands of products, personalized per user.",
+      meta: "Turn any dish into the grocery list you'd actually buy, with semantic mapping over tens of thousands of products, personalized per user.",
       sections: [
         { h: "The problem", p: "Going from a dish someone wants to cook to the specific grocery products they'd buy is a messy mapping problem: recipe text is noisy, catalogs are large, and recommendations need to feel personal rather than generic." },
         { h: "Approach", ul: [
@@ -520,8 +520,8 @@
           "Embedded 15,955 unique dish tagsets (dish name + cuisine + dietary profile) and all 49,688 products with Sentence Transformers, then applied cosine similarity to generate 159,550 tagset-to-product mappings at scale.",
           "Built a hybrid recommender: Llama 3.3 70B relevance scoring for top tagsets plus embedding scores for the rest, ranked per user with a frequency-recency formula."
         ]},
-        { h: "Behind the scenes — what broke & the fix", ul: [
-          "Naive embeddings matched on junk — raw recipe text is full of units, quantities, stopwords and size descriptors, so similarity scored on noise instead of the actual ingredient. Fixed with a regex normalization pass that strips units/stopwords/sizes before embedding.",
+        { h: "Behind the scenes: what broke & the fix", ul: [
+          "Naive embeddings matched on junk. Raw recipe text is full of units, quantities, stopwords and size descriptors, so similarity scored on noise instead of the actual ingredient. Fixed with a regex normalization pass that strips units/stopwords/sizes before embedding.",
           "Pure cosine similarity still returned generic products for ambiguous dishes. Fixed with a hybrid: Llama 3.3 70B relevance scoring for the top tagsets where judgment matters, embedding scores for the long tail, then a frequency-recency rank per user."
         ]},
         { h: "Result", p: "Delivers personalized top-20 grocery lists for 1,000 users, combining semantic matching with LLM judgment where it adds the most value." }
@@ -534,19 +534,19 @@
       title: "Customer Cohort Segmentation with CLV Prediction",
       meta: "Finding the high-value and at-risk customers that standard revenue reports hide.",
       sections: [
-        { h: "The problem", p: "Standard revenue dashboards show totals, not risk. Customers who were valuable but are quietly going dormant don't show up until the revenue is already gone — so the business can't act in time." },
+        { h: "The problem", p: "Standard revenue dashboards show totals, not risk. Customers who were valuable but are quietly going dormant don't show up until the revenue is already gone, so the business can't act in time." },
         { h: "Approach", ul: [
           "Wrote SQL with window functions and self-joins across 37K invoices to compute RFM scores and cohort retention matrices.",
           "Trained a gradient-boosting CLV model on recency, frequency, and inter-purchase-interval features to predict customer lifetime value.",
           "Built a Tableau Public dashboard for non-technical stakeholders: a cohort retention heatmap, CLV tier breakdown by acquisition channel, and an at-risk priority scatter plot."
         ]},
-        { h: "Behind the scenes — what broke & the fix", ul: [
-          "Standard revenue reports hid the problem — top-line and simple 'top customers' views made the book look healthy while valuable customers were quietly going dormant, so the naive cut missed them entirely.",
-          "Fixed by changing the lens: RFM + cohort-retention analysis in SQL to isolate dormancy, then a CLV model to rank by predicted value — which surfaced 677 dormant high-value customers and concentrated 62% of at-risk revenue into a 200-customer action list."
+        { h: "Behind the scenes: what broke & the fix", ul: [
+          "Standard revenue reports hid the problem. Top-line and simple 'top customers' views made the book look healthy while valuable customers were quietly going dormant, so the naive cut missed them entirely.",
+          "Fixed by changing the lens: RFM + cohort-retention analysis in SQL to isolate dormancy, then a CLV model to rank by predicted value, which surfaced 677 dormant high-value customers and concentrated 62% of at-risk revenue into a 200-customer action list."
         ]},
         { h: "Results", ul: [
           "Surfaced 677 dormant high-value customers invisible in standard revenue reports.",
-          "The top 200 at-risk customers by predicted CLV accounted for 62% of total at-risk revenue — a focused list the team can actually act on."
+          "The top 200 at-risk customers by predicted CLV accounted for 62% of total at-risk revenue, a focused list the team can actually act on."
         ]}
       ],
       tags: ["SQL (window functions)", "Gradient Boosting", "RFM Analysis", "Cohort Retention", "Tableau"],
