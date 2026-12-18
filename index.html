@@ -184,6 +184,7 @@
   .story .proj:nth-child(3) { animation-delay: .16s; }
   .story .proj:nth-child(4) { animation-delay: .24s; }
   .story .proj:nth-child(5) { animation-delay: .32s; }
+  .story .proj:nth-child(6) { animation-delay: .40s; }
 
   /* ---- experience / timeline ---- */
   .xp { position: relative; padding-left: 30px; display: grid; gap: 36px; }
@@ -280,7 +281,7 @@
   <div class="hero-stats">
     <div class="stat card"><div class="num">24 Months</div><div class="label">Professional experience<br>Research + full-time engineering</div></div>
     <div class="stat card"><div class="num">3.9 GPA</div><div class="label">M.S. Data Science<br>Indiana University</div></div>
-    <div class="stat card"><div class="num">5 Projects</div><div class="label">Shipped across<br>LLM, GenAI &amp; MLOps</div></div>
+    <div class="stat card"><div class="num">6 Projects</div><div class="label">Shipped across<br>LLM, GenAI &amp; MLOps</div></div>
   </div>
 </header>
 
@@ -439,6 +440,33 @@
 
   // ---- case studies (rendered inline as a continuous story) ----
   const cases = {
+    secondlook: {
+      cat: "LLM & GenAI",
+      title: "SecondLook: a Human-in-the-Loop Approval Gate for AI Agents",
+      meta: "A proxy that sits in front of an MCP server, holds an AI agent's risky actions until a person approves them, and measures whether the reviewers are actually paying attention.",
+      sections: [
+        { h: "The problem", p: "Teams make AI agents 'safe' by having a person approve each action, but an approval log only shows that someone clicked approve, not whether they looked. And an agent that chooses when to ask for approval can be talked out of asking. I wanted a gate the agent can't switch off, plus an honest measure of whether human review actually catches mistakes." },
+        { h: "Approach", ul: [
+          "Built SecondLook as a proxy in front of any MCP server (HTTP or stdio) with a per-tool policy of allow, approve, or block. Risky actions are held and the agent gets back a proposal id to poll, so a manipulated agent can't bypass the gate and the real server is wired in by configuration only.",
+          "Made each approval and its execution one database transaction: the executor claims a proposal with a conditional update, rechecks the facts the reviewer saw, and never retries a write, marking an unclear outcome as outcome_unknown instead of double-running it.",
+          "Measured reviewers by planting known right and wrong test items into the queue (which a database constraint stops from ever executing) and reporting catch rate and wrong-rejection rate with 95% intervals.",
+          "Routed each action by expected cost: an LLM checker scores it, calibrated against labeled examples, and auto-approves only when the chance it's wrong times the money at risk is below the cost of a review, with hard limits that no score can override."
+        ]},
+        { h: "Behind the scenes: what broke & the fix", ul: [
+          "The checker's first prompt missed half the wrong actions, often scoring them low right next to an explanation that correctly named the problem. Its raw confidence isn't a probability, so I calibrated scores against labeled examples and rewrote the prompt, lifting wrong-action recall from 50/100 to 73/100.",
+          "The flood limit existed in the design but not in the code. Writing the attack tests (an agent trying to approve its own action, a flood with one bad item, a kill mid-execution) is what surfaced it, so I added a per-agent cap on undecided actions and a review budget that makes extra items wait instead of being approved to clear the queue.",
+          "One category of 'judgment' mistake turned out to be a plain rule: comparing the zip in the message against the order catches every wrong-customer item, so I moved it to a rule and kept the human measure honest about what only judgment can catch."
+        ]},
+        { h: "Results", ul: [
+          "Across 46 automated tests, no held action ever ran without an approval, including under double-approval, mid-execution crash, changed-tool, and self-approval attacks.",
+          "In a frozen comparison (one tester, 40 actions, 20 wrong): a person stopped 17/20, the LLM checker 16/20, and rules alone 0/20. The person and checker missed the same cases, so combining them added nothing.",
+          "Surfaced the real blind spot: a cancel reason that contradicts the customer's message slipped past almost everyone (person 1 of 4, checker 0 of 4), exactly the kind of failure an approval log would have hidden."
+        ]},
+        { h: "Honest about the limits", p: "Small numbers throughout: one tester, and a checker tuned on the same template wording it was tested on, so its figures flatter it. The goal was a working gate and an honest measurement method, not a benchmark win." }
+      ],
+      tags: ["MCP", "FastAPI", "Agent Safety", "Human-in-the-Loop", "LLM-as-judge", "SQLite", "OpenTelemetry", "React / TypeScript"],
+      repo: "https://github.com/gowthyreddy/secondlook"
+    },
     rca: {
       cat: "LLM & GenAI",
       title: "Multi-Agent RCA for Kubernetes",
@@ -554,7 +582,7 @@
     }
   };
 
-  const order = ['rca', 'fraud', 'flylora', 'dish', 'clv'];
+  const order = ['secondlook', 'rca', 'fraud', 'flylora', 'dish', 'clv'];
   document.getElementById('story').innerHTML = order.map(id => {
     const c = cases[id];
     const cat = c.cat.indexOf('LLM') >= 0 ? 'llm' : 'ml';
